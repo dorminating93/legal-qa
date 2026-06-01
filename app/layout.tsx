@@ -27,7 +27,31 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body>
+        <header
+          style={{
+            background: "#1E3A5F",
+            color: "white",
+            padding: "16px 24px",
+          }}
+        >
+          <div
+            style={{
+              maxWidth: 1100,
+              margin: "0 auto",
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
+          >
+            <h2 style={{ margin: 0 }}>
+              Legal Answers
+            </h2>
+          </div>
+        </header>
+
+        {children}
+      </body>
     </html>
   );
 }
