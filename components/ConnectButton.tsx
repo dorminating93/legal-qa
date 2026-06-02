@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { useRouter } from "next/navigation"
 
 export default function ConnectButton({
   questionId,
@@ -12,6 +13,7 @@ export default function ConnectButton({
   userId: string
 }) {
   const [loading, setLoading] = useState(false)
+  const router = useRouter()
 
   const connect = async () => {
     const confirmed = confirm(
@@ -51,7 +53,8 @@ export default function ConnectButton({
       }
 
       alert("Connected successfully!")
-      window.location.reload()
+      // Refresh the page data instead of full reload
+      router.refresh()
     } catch (err: any) {
       console.error("CONNECT ERROR:", err)
       alert(err?.message || "Network error")
